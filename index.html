@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halisson Moraes Bernardes — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0B0F14;
+  --bg-secondary: #111820;
+  --bg-card: #161D27;
+  --bg-card-hover: #1C2533;
+  --accent: #C8A45C;
+  --accent-light: #E4C97A;
+  --accent-dim: rgba(200,164,92,0.12);
+  --text-primary: #E8E4DE;
+  --text-secondary: #9BA3AE;
+  --text-muted: #5E6775;
+  --border: rgba(200,164,92,0.15);
+  --border-subtle: rgba(255,255,255,0.06);
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'Instrument Sans', -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1rem 2rem;
+  background: rgba(11,15,20,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+}
+
+nav.scrolled {
+  padding: 0.7rem 2rem;
+  background: rgba(11,15,20,0.95);
+}
+
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.25s;
+  position: relative;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after { width: 100%; }
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 8rem 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  right: -200px;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(200,164,92,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+}
+
+.hero-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.hero-text { animation: fadeUp 0.8s ease forwards; }
+
+.hero-label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.hero-label::before {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  background: var(--accent);
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  line-height: 1.1;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 em {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.hero-desc {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  max-width: 520px;
+  margin-bottom: 2.5rem;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  background: var(--accent);
+  color: var(--bg-primary);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(200,164,92,0.25);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  background: transparent;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  animation: fadeUp 0.8s ease 0.2s forwards;
+  opacity: 0;
+}
+
+.metric-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.metric-card:hover {
+  border-color: var(--border);
+  background: var(--bg-card-hover);
+  transform: translateY(-3px);
+}
+
+.metric-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.metric-card:hover::before { opacity: 1; }
+
+.metric-number {
+  font-family: var(--serif);
+  font-size: 2.6rem;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.metric-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+}
+
+/* ─── SECTIONS ─── */
+section {
+  padding: 7rem 2rem;
+  position: relative;
+}
+
+.section-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-header {
+  margin-bottom: 4rem;
+}
+
+.section-label {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.section-label::before {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  background: var(--accent);
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  line-height: 1.7;
+}
+
+/* ─── ABOUT ─── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.about-text p {
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+.about-text strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.about-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.detail-item {
+  padding: 1.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.3s ease;
+}
+
+.detail-item:hover {
+  border-color: var(--border);
+}
+
+.detail-label {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.detail-value {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+/* ─── EXPERIENCE ─── */
+.experience-section {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.timeline {
+  position: relative;
+  padding-left: 3rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, var(--accent), var(--border), transparent);
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 3.5rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards;
+}
+
+.timeline-item:nth-child(1) { animation-delay: 0.1s; }
+.timeline-item:nth-child(2) { animation-delay: 0.2s; }
+.timeline-item:nth-child(3) { animation-delay: 0.3s; }
+.timeline-item:nth-child(4) { animation-delay: 0.4s; }
+.timeline-item:nth-child(5) { animation-delay: 0.5s; }
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -3rem;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  border: 2px solid var(--bg-secondary);
+  transform: translateX(-4px);
+}
+
+.timeline-item:first-child::before {
+  width: 11px;
+  height: 11px;
+  transform: translateX(-5px);
+  box-shadow: 0 0 0 4px var(--accent-dim);
+}
+
+.timeline-date {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+.timeline-company {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  margin-bottom: 0.25rem;
+}
+
+.timeline-role {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.timeline-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  max-width: 700px;
+}
+
+.timeline-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.tag {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--accent);
+  background: var(--accent-dim);
+  padding: 0.3rem 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+/* ─── FEATURED PROJECTS ─── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.project-card:hover {
+  border-color: var(--border);
+  background: var(--bg-card-hover);
+  transform: translateY(-4px);
+}
+
+.project-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.project-card:hover::after { opacity: 1; }
+
+.project-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--accent-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+}
+
+.project-company {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.project-name {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+.project-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+}
+
+.project-results {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.result-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.result-number {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.result-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  margin-top: 0.25rem;
+}
+
+/* ─── SKILLS ─── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.skill-group {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  padding: 2rem;
+  transition: all 0.3s ease;
+}
+
+.skill-group:hover {
+  border-color: var(--border);
+}
+
+.skill-group-title {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.skill-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.skill-list li {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  padding-left: 1rem;
+  position: relative;
+}
+
+.skill-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+}
+
+/* ─── EDUCATION ─── */
+.education-section {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.education-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.education-card {
+  padding: 2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.3s ease;
+}
+
+.education-card:hover { border-color: var(--border); }
+
+.education-year {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+.education-degree {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  margin-bottom: 0.35rem;
+  line-height: 1.3;
+}
+
+.education-school {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+/* ─── LANGUAGES ─── */
+.languages-row {
+  display: flex;
+  gap: 2rem;
+  margin-top: 3rem;
+  flex-wrap: wrap;
+}
+
+.lang-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  min-width: 200px;
+}
+
+.lang-flag {
+  font-size: 1.5rem;
+}
+
+.lang-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.lang-level {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* ─── FOOTER ─── */
+footer {
+  padding: 5rem 2rem 3rem;
+  text-align: center;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.footer-name {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.25s;
+}
+
+.footer-links a:hover { color: var(--accent); }
+
+.footer-copy {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ─── IMPACT BANNER ─── */
+.impact-banner {
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+  border: 1px solid var(--border);
+  padding: 3rem;
+  margin-top: 4rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.impact-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(200,164,92,0.04), transparent);
+}
+
+.impact-stat {
+  position: relative;
+  z-index: 1;
+}
+
+.impact-number {
+  font-family: var(--serif);
+  font-size: 2.2rem;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.impact-desc {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ─── QUOTE ─── */
+.quote-section {
+  text-align: center;
+  padding: 6rem 2rem;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.quote-text {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-style: italic;
+  color: var(--text-primary);
+  max-width: 800px;
+  margin: 0 auto 1.5rem;
+  line-height: 1.5;
+}
+
+.quote-attr {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* ─── STRENGTHS ─── */
+.strengths-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.strength-badge {
+  padding: 0.6rem 1.2rem;
+  background: var(--accent-dim);
+  border: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .hero-content { grid-template-columns: 1fr; gap: 3rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: repeat(2, 1fr); }
+  .impact-banner { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  nav { padding: 0.8rem 1.2rem; }
+  .nav-links { display: none; }
+  .menu-toggle { display: block; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 1.5rem;
+    gap: 1rem;
+  }
+  section { padding: 4rem 1.2rem; }
+  .hero { padding: 6rem 1.2rem 3rem; min-height: auto; }
+  .hero-metrics { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .metric-card { padding: 1.3rem; }
+  .metric-number { font-size: 2rem; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .education-grid { grid-template-columns: 1fr; }
+  .impact-banner { grid-template-columns: 1fr 1fr; padding: 2rem; }
+  .timeline { padding-left: 2rem; }
+  .timeline-item::before { left: -2rem; }
+  .languages-row { gap: 1rem; }
+  .lang-item { min-width: unset; flex: 1; }
+}
+
+@media (max-width: 480px) {
+  .hero-metrics { grid-template-columns: 1fr; }
+  .hero-cta { flex-direction: column; }
+  .impact-banner { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">HMB</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Expertise</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">&#9776;</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-label">Program Management &middot; L&amp;D Leadership</div>
+      <h1>Halisson Moraes<br><em>Bernardes</em></h1>
+      <p class="hero-desc">
+        Program Manager and Learning &amp; Development leader with 13+ years enabling businesses to scale through structured training ecosystems, operational governance, and cross-functional leadership across Latin America, Asia, and the United States.
+      </p>
+      <div class="hero-cta">
+        <a href="https://linkedin.com/in/halissonb/" target="_blank" class="btn-primary">LinkedIn Profile &rarr;</a>
+        <a href="mailto:bernardes.halisson@gmail.com" class="btn-outline">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-metrics">
+      <div class="metric-card">
+        <div class="metric-number">13+</div>
+        <div class="metric-label">Years of Experience</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-number">10K+</div>
+        <div class="metric-label">Professionals Trained</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-number">6</div>
+        <div class="metric-label">BPO Sites Managed</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-number">500+</div>
+        <div class="metric-label">Process Improvements Led</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">01 &mdash; About</div>
+      <h2 class="section-title">Building capability at scale</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I specialize in designing and operationalizing <strong>large-scale learning ecosystems</strong> that bridge strategy and execution. My career has been defined by building things from scratch: academies, training frameworks, moderation operations, and quality assurance programs, all in high-growth, high-complexity environments.
+        </p>
+        <p>
+          At <strong>Nubank</strong>, I was part of the founding Customer Support team and built the <strong>CX Academy</strong> from zero, a center of excellence that impacted over 10,000 professionals and became an internal benchmark for corporate education. At <strong>TikTok</strong>, I led the end-to-end learning and operations strategy for the launch of <strong>TikTok Shop in Brazil</strong>, one of the company's most successful e-commerce rollouts globally, scaling moderation operations across Brazil, Mexico, Colombia, and the Philippines.
+        </p>
+        <p>
+          My approach is grounded in data, structured methodologies (6Ds, ADDIE, Kirkpatrick, OKRs), and a deep belief that strong operations start with strong people. I lead with clarity, accountability, and a bias toward building systems that outlast any single initiative.
+        </p>
+        <div class="strengths-row">
+          <span class="strength-badge">Discipline</span>
+          <span class="strength-badge">Relator</span>
+          <span class="strength-badge">Individualization</span>
+          <span class="strength-badge">Intellection</span>
+          <span class="strength-badge">Restorative</span>
+        </div>
+        <p style="margin-top: 0.75rem; font-size: 0.75rem; color: var(--text-muted);">Gallup CliftonStrengths Top 5</p>
+      </div>
+      <div class="about-details">
+        <div class="detail-item">
+          <div class="detail-label">Current Role</div>
+          <div class="detail-value">SOP &amp; Training Program Manager, TikTok Shop</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Focus Areas</div>
+          <div class="detail-value">Learning Strategy, BPO Governance, Moderation Quality, Process Design</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Markets</div>
+          <div class="detail-value">Brazil, Mexico, Colombia, Philippines, United States</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Languages</div>
+          <div class="detail-value">Portuguese (Native), English (C2), Spanish (C1)</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Education</div>
+          <div class="detail-value">MBA, FGV &middot; BBA, UNIS-MG &middot; Product Mgmt, PM3 &middot; Project Mgmt, Google</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Based In</div>
+          <div class="detail-value">S&atilde;o Paulo, Brazil</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience-section" id="experience">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">02 &mdash; Experience</div>
+      <h2 class="section-title">Career trajectory</h2>
+      <p class="section-subtitle">A progression from frontline operations to strategic program leadership across fintech, e-commerce, publishing, and hospitality.</p>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-date">Jan 2025 &mdash; Present</div>
+        <div class="timeline-company">TikTok / ByteDance</div>
+        <div class="timeline-role">SOP &amp; Training Program Manager, TikTok Shop</div>
+        <div class="timeline-desc">
+          Leading the end-to-end learning strategy for TikTok Shop moderation in Brazil and LATAM. Designed onboarding and upskilling programs for 500+ moderators across multiple BPO sites in Brazil, Mexico, Colombia, and the Philippines. Built cross-domain collaboration SOPs, implemented the moderator performance management framework for LATAM, and drove quality assurance rates above 97%. Multilingual training delivery in English, Spanish, and Portuguese.
+        </div>
+        <div class="timeline-tags">
+          <span class="tag">E-commerce Ops</span>
+          <span class="tag">BPO Governance</span>
+          <span class="tag">Policy Training</span>
+          <span class="tag">LATAM</span>
+          <span class="tag">Quality Assurance</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">Dec 2020 &mdash; Oct 2024</div>
+        <div class="timeline-company">Nubank</div>
+        <div class="timeline-role">CX Operations Coordinator, Horizontal Integration</div>
+        <div class="timeline-desc">
+          Led training strategy, operational excellence, and cross-functional integration for CX operations supporting 5,000+ employees and BPO partners. Established the CX Academy from scratch. Deployed multiple LMS platforms (Weduka, Degreed, LearnUpon, Guru). Managed NPS governance across 300+ stakeholders, driving 500+ service improvements in six months. Led D&I acceleration programs with 55% promotion rates for underrepresented groups.
+        </div>
+        <div class="timeline-tags">
+          <span class="tag">CX Academy</span>
+          <span class="tag">NPS Governance</span>
+          <span class="tag">LMS Deployment</span>
+          <span class="tag">D&I Programs</span>
+          <span class="tag">Fintech</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">Mar 2018 &mdash; Dec 2020</div>
+        <div class="timeline-company">Nubank</div>
+        <div class="timeline-role">CX Operations Supervisor, Training Program Management</div>
+        <div class="timeline-desc">
+          Led end-to-end training operations for 3,000+ employees and BPO partners. Managed onboarding, upskilling, and Train-the-Trainer programs. Governed training quality and learning curve acceleration for internal teams and vendors. Implemented KPI/OKR performance frameworks. Led a team of 20 CX analysts.
+        </div>
+        <div class="timeline-tags">
+          <span class="tag">Team Leadership</span>
+          <span class="tag">Vendor Training</span>
+          <span class="tag">OKRs</span>
+          <span class="tag">Process Design</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">Sep 2015 &mdash; Mar 2018</div>
+        <div class="timeline-company">Nubank</div>
+        <div class="timeline-role">Customer Experience Analyst II, Pricing &amp; Chargeback</div>
+        <div class="timeline-desc">
+          Supported CX operations in Pricing and Chargeback domains. Designed workflows, operational playbooks, and onboarding training programs for new hires. Mentored junior analysts and drove process improvement initiatives.
+        </div>
+        <div class="timeline-tags">
+          <span class="tag">CX Operations</span>
+          <span class="tag">Process Improvement</span>
+          <span class="tag">Playbook Design</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">Aug 2014 &mdash; Sep 2015</div>
+        <div class="timeline-company">Oxford University Press</div>
+        <div class="timeline-role">Import &amp; Production Assistant</div>
+        <div class="timeline-desc">
+          Managed import operations governance, supply planning, and international logistics coordination for the publishing house's Brazil operations.
+        </div>
+        <div class="timeline-tags">
+          <span class="tag">Supply Chain</span>
+          <span class="tag">International Trade</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section">
+  <div class="quote-text">"It's all about adaptability: understanding your audience, taking control, and measuring results through data."</div>
+  <div class="quote-attr">Halisson Moraes Bernardes</div>
+</section>
+
+<!-- FEATURED PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">03 &mdash; Featured Projects</div>
+      <h2 class="section-title">Work that moved the needle</h2>
+      <p class="section-subtitle">Selected initiatives where I designed, led, and delivered measurable business outcomes.</p>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-icon">&#9881;</div>
+        <div class="project-company">TikTok Shop</div>
+        <div class="project-name">TikTok Shop Brazil Launch, Moderation Operations</div>
+        <div class="project-desc">
+          Led the full learning and operations strategy for one of TikTok's most successful e-commerce rollouts globally. Built moderation workflows from scratch, onboarded 2 BPO vendors, and scaled operations to 6 sites across 4 countries. Traffic exceeded projections by 15x; adapted in real-time to maintain platform integrity. TikTok Shop Brazil reached $2M+ in daily sales.
+        </div>
+        <div class="project-results">
+          <div class="result-item">
+            <div class="result-number">97%+</div>
+            <div class="result-label">QA rate achieved</div>
+          </div>
+          <div class="result-item">
+            <div class="result-number">200%</div>
+            <div class="result-label">Moderator efficiency gain</div>
+          </div>
+          <div class="result-item">
+            <div class="result-number">500+</div>
+            <div class="result-label">Moderators trained</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">&#127891;</div>
+        <div class="project-company">Nubank</div>
+        <div class="project-name">CX Academy (XAcademy)</div>
+        <div class="project-desc">
+          Created Nubank's first corporate academy from inception to full operation. Defined learning strategy, governance, tool stack, and execution frameworks. Deployed 4 LMS platforms (Weduka, Degreed, LearnUpon, Guru). The academy became a center of excellence recognized internally as the Operations department standout team of the year.
+        </div>
+        <div class="project-results">
+          <div class="result-item">
+            <div class="result-number">10K+</div>
+            <div class="result-label">Professionals impacted</div>
+          </div>
+          <div class="result-item">
+            <div class="result-number">9.5/10</div>
+            <div class="result-label">Satisfaction rating</div>
+          </div>
+          <div class="result-item">
+            <div class="result-number">60 days</div>
+            <div class="result-label">To full proficiency</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">&#9733;</div>
+        <div class="project-company">Nubank</div>
+        <div class="project-name">NPS Continuous Improvement Program</div>
+        <div class="project-desc">
+          Governed the NPS-driven improvement cycle across 300+ stakeholders. Trained teams on NPSystem methodology, managed application across multiple squads, and coordinated product/process enhancements based on customer feedback. Contributed to Nubank winning the Reclame Aqui Award for best customer service.
+        </div>
+        <div class="project-results">
+          <div class="result-item">
+            <div class="result-number">500+</div>
+            <div class="result-label">Improvements in 6 months</div>
+          </div>
+          <div class="result-item">
+            <div class="result-number">+3pp</div>
+            <div class="result-label">NPS increase</div>
+          </div>
+          <div class="result-item">
+            <div class="result-number">300+</div>
+            <div class="result-label">Stakeholders managed</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">&#9829;</div>
+        <div class="project-company">Nubank</div>
+        <div class="project-name">Diversity &amp; Inclusion Leadership Program</div>
+        <div class="project-desc">
+          Designed and led a leadership acceleration program addressing underrepresentation of Black, Brown, and LGBTQIA+ employees in Operations leadership. Focused on communication, emotional intelligence, data analysis, and project management. 55% of participants were promoted within 90 days.
+        </div>
+        <div class="project-results">
+          <div class="result-item">
+            <div class="result-number">55%</div>
+            <div class="result-label">Promotion rate</div>
+          </div>
+          <div class="result-item">
+            <div class="result-number">90 days</div>
+            <div class="result-label">Avg. time to promotion</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">&#128218;</div>
+        <div class="project-company">Nubank</div>
+        <div class="project-name">Train the Trainers Program</div>
+        <div class="project-desc">
+          Built a scalable multiplier model by training 100+ trainers who then cascaded knowledge to 10,000+ employees across internal teams and external vendors. Ensured instructional consistency, quality standards, and measurable service excellence across all training cohorts.
+        </div>
+        <div class="project-results">
+          <div class="result-item">
+            <div class="result-number">100+</div>
+            <div class="result-label">Trainers developed</div>
+          </div>
+          <div class="result-item">
+            <div class="result-number">10K+</div>
+            <div class="result-label">End learners reached</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">&#127775;</div>
+        <div class="project-company">Nubank</div>
+        <div class="project-name">Xpeer Xperience &amp; WoW Project</div>
+        <div class="project-desc">
+          Led two flagship customer engagement programs. The WoW Project delivered personalized surprise experiences to customers, strengthening Nubank's brand identity and contributing to the Reclame Aqui Award. Xpeer Xperience invited all employees, including C-level, to handle customer support calls, engaging 5,000+ participants in 2024.
+        </div>
+        <div class="project-results">
+          <div class="result-item">
+            <div class="result-number">5K+</div>
+            <div class="result-label">Employees engaged</div>
+          </div>
+          <div class="result-item">
+            <div class="result-number">100M</div>
+            <div class="result-label">Nubank customers milestone</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- IMPACT BANNER -->
+    <div class="impact-banner">
+      <div class="impact-stat">
+        <div class="impact-number">$2M+</div>
+        <div class="impact-desc">Daily sales, TikTok Shop Brazil</div>
+      </div>
+      <div class="impact-stat">
+        <div class="impact-number">15x</div>
+        <div class="impact-desc">Over traffic projections at launch</div>
+      </div>
+      <div class="impact-stat">
+        <div class="impact-number">100+</div>
+        <div class="impact-desc">Training initiatives delivered</div>
+      </div>
+      <div class="impact-stat">
+        <div class="impact-number">5,000+</div>
+        <div class="impact-desc">BPO partners trained</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">04 &mdash; Expertise</div>
+      <h2 class="section-title">Skills &amp; methodologies</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">Program &amp; Project Management</div>
+        <ul class="skill-list">
+          <li>Agile (Scrum, Kanban)</li>
+          <li>Waterfall &amp; Lean</li>
+          <li>OKRs &amp; 4DX</li>
+          <li>SMART Goal Setting</li>
+          <li>Risk Management</li>
+          <li>Stakeholder Governance</li>
+          <li>Change Management</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Learning &amp; Development</div>
+        <ul class="skill-list">
+          <li>ADDIE &amp; 6Ds Methodology</li>
+          <li>Kirkpatrick 4-Level Evaluation</li>
+          <li>70/20/10 Learning Model</li>
+          <li>Instructional Design</li>
+          <li>LMS Implementation &amp; Governance</li>
+          <li>Train-the-Trainer Programs</li>
+          <li>E-learning &amp; SCORM Content</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Operations &amp; CX</div>
+        <ul class="skill-list">
+          <li>BPO Vendor Management</li>
+          <li>Quality Assurance Frameworks</li>
+          <li>NPS &amp; CSAT Governance</li>
+          <li>Content Moderation Ops</li>
+          <li>SOP Design &amp; Standardization</li>
+          <li>Performance Management (IDP/PIP)</li>
+          <li>Service Design</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Design &amp; Analytics</div>
+        <ul class="skill-list">
+          <li>Design Thinking</li>
+          <li>Data Visualization &amp; Dashboards</li>
+          <li>Looker, Tableau, PowerBI</li>
+          <li>Management 3.0</li>
+          <li>Net Promoter System</li>
+          <li>Product Management</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Tools &amp; Platforms</div>
+        <ul class="skill-list">
+          <li>Jira &amp; Asana</li>
+          <li>Lark &amp; Confluence</li>
+          <li>Miro &amp; Figma</li>
+          <li>Weduka, Degreed, LearnUpon, Guru</li>
+          <li>LLM / AI Tools</li>
+          <li>SCORM Authoring</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Leadership &amp; Strategy</div>
+        <ul class="skill-list">
+          <li>Cross-functional Team Leadership</li>
+          <li>Diversity &amp; Inclusion Programs</li>
+          <li>Vendor Onboarding &amp; Governance</li>
+          <li>Multilingual Communication</li>
+          <li>Executive Stakeholder Management</li>
+          <li>Strategic Planning &amp; Execution</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education-section" id="education">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">05 &mdash; Education</div>
+      <h2 class="section-title">Academic background</h2>
+    </div>
+    <div class="education-grid">
+      <div class="education-card">
+        <div class="education-year">2024</div>
+        <div class="education-degree">Google Project Management Specialization</div>
+        <div class="education-school">Google</div>
+      </div>
+      <div class="education-card">
+        <div class="education-year">2023 &mdash; 2024</div>
+        <div class="education-degree">Product Management Specialization</div>
+        <div class="education-school">PM3</div>
+      </div>
+      <div class="education-card">
+        <div class="education-year">2017 &mdash; 2018</div>
+        <div class="education-degree">Postgraduate in Business Administration</div>
+        <div class="education-school">Funda&ccedil;&atilde;o Get&uacute;lio Vargas (FGV)</div>
+      </div>
+      <div class="education-card">
+        <div class="education-year">2009 &mdash; 2012</div>
+        <div class="education-degree">Bachelor of Business Administration</div>
+        <div class="education-school">Centro Universit&aacute;rio do Sul de Minas (UNIS-MG)</div>
+      </div>
+    </div>
+
+    <div class="languages-row">
+      <div class="lang-item">
+        <div class="lang-flag">&#127463;&#127479;</div>
+        <div>
+          <div class="lang-name">Portuguese</div>
+          <div class="lang-level">Native</div>
+        </div>
+      </div>
+      <div class="lang-item">
+        <div class="lang-flag">&#127468;&#127463;</div>
+        <div>
+          <div class="lang-name">English</div>
+          <div class="lang-level">Fluent (C2)</div>
+        </div>
+      </div>
+      <div class="lang-item">
+        <div class="lang-flag">&#127466;&#127480;</div>
+        <div>
+          <div class="lang-name">Spanish</div>
+          <div class="lang-level">Advanced (C1)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER / CONTACT -->
+<footer id="contact">
+  <div class="footer-name">Halisson Moraes Bernardes</div>
+  <div class="footer-links">
+    <a href="mailto:bernardes.halisson@gmail.com">bernardes.halisson@gmail.com</a>
+    <a href="https://linkedin.com/in/halissonb/" target="_blank">LinkedIn</a>
+    <a href="tel:+5511974244090">+55 11 97424-4090</a>
+  </div>
+  <div class="footer-copy">&copy; 2026 Halisson Moraes Bernardes. S&atilde;o Paulo, Brazil.</div>
+</footer>
+
+<script>
+// Nav scroll behavior
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile menu
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+});
+
+// Close mobile menu on link click
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+  });
+});
+
+// Intersection Observer for fade-in animations
+const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.project-card, .skill-group, .education-card, .detail-item, .impact-stat').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'all 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
